@@ -13,7 +13,7 @@ public:
 
 
 	CMETHODV(0x1405728F0, 0x0, float, GetTopSpeed());
-	CMETHOD(0x140572900, 0x142493370, void, SetTopSpeed(float topSpeed), topSpeed)
+	CMETHOD(0x140572900, 0x142493370, void, SetTopSpeed(float topSpeed), topSpeed) // Updated
 };
 
 

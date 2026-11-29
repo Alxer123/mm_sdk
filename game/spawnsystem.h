@@ -47,7 +47,7 @@ public:
 	unsigned __int8 m_ResourceSetIds[20];
 	mm::std::string m_SpawnEntityFile;
 
-	CMETHOD(0x140548C60, 0x142171820, void, SetEntityFile(const char* filename), filename)
+	CMETHOD(0x140548EA0, 0x142171820, void, SetEntityFile(const char* filename), filename) // Updated
 
 	static SSpawnInstanceInfo* New() {
 		SSpawnInstanceInfo* ptr = (SSpawnInstanceInfo*)(operator new(sizeof(SSpawnInstanceInfo)));
@@ -165,8 +165,8 @@ public:
 };
 //static_assert(sizeof(CSpawnedEntityHandler) == 0x1A8, "");
 
-inline SMETHOD(0x1405099D0, 0x14212B750, CHashString&, SpawnSystemGetNewSpawnId(CHashString const& result), &result)
-inline SMETHOD(0x140530400, 0x142157080, void, SpawnSystemDespawn(CHashString const& id), &id)
-inline SMETHOD(0x140562EB0, 0x14218D5B0, size_t, SpawnSystemSpawn(SSpawnInstanceInfo* info, CMatrix* mat), info, mat)
+inline SMETHOD(0x140509C60, 0x14212B750, CHashString&, SpawnSystemGetNewSpawnId(CHashString const& result), &result) // Updated
+inline SMETHOD(0x140530640, 0x142157080, void, SpawnSystemDespawn(CHashString const& id), &id) // Updated
+inline SMETHOD(0x140563100, 0x14218D5B0, size_t, SpawnSystemSpawn(SSpawnInstanceInfo* info, CMatrix* mat), info, mat) // Updated
 
 extern SVARDEF(CSpawnedEntityHandler*, s_SpawnSystemContext);

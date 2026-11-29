@@ -18,7 +18,7 @@ namespace Input {
 	class CInputActionMap {
 	public:
 
-		CMETHOD(0x140927740, 0x1428DA580, float, GetValue(CHashString const& action_hash), action_hash.m_Hash)
+		CMETHOD(0x140928A50, 0x1428DA580, float, GetValue(CHashString const& action_hash), action_hash.m_Hash) // Updated
 
 		/*void SetEnabled(bool enabled) {
 			return HookMgr::Call<void>(0x1409240F0, this, enabled);
@@ -32,7 +32,7 @@ namespace Input {
 		uintptr_t* vtable;
 		char _unk[104];
 
-		CMETHOD(0x140924140, 0x1428D64B0, CInputActionMap*, GetActionMap(CHashString const& id), &id);
+		CMETHOD(0x140925280, 0x1428D64B0, CInputActionMap*, GetActionMap(CHashString const& id), &id); // Updated
 	};
 
 	class CInputDeviceManager : public IInputDeviceManager

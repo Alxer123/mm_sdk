@@ -1,6 +1,6 @@
 #pragma once
 
-#include "character.h"
+class CCharacter;
 
 class CAvatar : public CRtti
 {

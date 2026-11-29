@@ -25,4 +25,4 @@ public:
 
 };
 
-inline SMETHODV(0x140211FD0, 0x141DC8130, bool, IsGuiOccludingMainDraw())
+inline SMETHODV(0x1402121B0, 0x141DC8130, bool, IsGuiOccludingMainDraw()) // Updated

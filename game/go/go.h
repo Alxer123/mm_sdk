@@ -21,6 +21,7 @@ class CSaveInfo {
 
 
 class SResourceCache;
+class CSaveContext;
 
 class SObjectIDData
 {
@@ -67,12 +68,12 @@ public:
     boost::weak_ptr<CGameObject>                m_Parent;   //176-192
     boost::weak_ptr<CGameObject>                m_WeakThis; //192-208
 public:
-    //virtual ~CGameObject() = 0;
+    virtual ~CGameObject() = 0;
     virtual CRttiTypeId* GetTypeId() = 0;
-    virtual bool IsType(int32_t*) = 0;
+    virtual bool IsType(CRttiTypeId*) = 0;
     virtual void Init(void*) = 0;
     virtual void PostInit() = 0;
-    virtual int  GetRequiredUpdates() = 0;
+    virtual EUpdateType  GetRequiredUpdates() = 0;
     virtual int  GetParallelizedUpdates() = 0;
     virtual void SetProperties(void*, void*) = 0;
     virtual void ExtendedSetProperties(void*, void*, void*) = 0;
@@ -90,17 +91,30 @@ public:
     virtual void InitTransform(CMatrix const&) = 0;
     virtual void SetTransform(CMatrix* world_CMatrix) = 0;
     virtual bool GetTransform(CMatrix* t1) = 0;
-    //virtual void dummy24() = 0;
-    //virtual void dummy25() = 0;
-    //virtual void dummy26() = 0;
-    //virtual void dummy27() = 0;
-    //virtual void dummy28() = 0;
-    //virtual void dummy29() = 0;
-    //virtual void dummy30() = 0;
-    //virtual void dummy31() = 0;
-    //virtual void dummy32() = 0;
-    //virtual void dummy33() = 0;
-    //virtual void SetOpacity(float opacity) = 0;
+    virtual CMatrix4f* GetLocalTransform() = 0;
+    virtual void SetLocalTransform(CMatrix4f* t1) = 0;
+    virtual bool HasLocalTransform() = 0;
+    virtual bool GetRenderTransform() = 0;
+    virtual NModelSystem::CModelInstance* GetModel(uint64_t model_index) = 0;
+    virtual NModelSystem::CModelInstance* GetModel_2() = 0;
+    virtual uint64_t GetNumModels() = 0;
+    virtual bool GetModelAABB(CAABox*) = 0;
+    virtual bool GetModelSpaceAABB(CAABox*) = 0;
+    virtual CAnimatedModel* GetAnimatedModel() = 0;
+    virtual void* GetInterface(uint64_t interface_id, uint64_t context_id) = 0;
+    virtual void SetOpacity(float opacity) = 0;
+    virtual void CreateHierarchy(CRuntimeContainer*, SGameObjectSetPropertiesContext*) = 0;
+    virtual char* GetKlassName(char* resutlt) = 0;
+    virtual void AddContextAction(void*, int) = 0; //????
+    virtual void Enable(bool enable) = 0;
+    virtual void AddToUpdate() = 0;
+    virtual void OnParentDamageLevelChanged() = 0;
+    virtual void Save(CSaveContext*) = 0;
+    virtual void Load(CSaveContext*) = 0;
+    virtual CSaveInfo* GetSaveInfo() = 0;
+    virtual void RegisterUpdatePreSim(bool) = 0;
+    virtual void RegisterUpdatePostSim(bool) = 0;
+    virtual void RegisterUpdateRender(bool) = 0;
 
     uint32_t GetNameHash();
     SObjectID GetObjectID();
@@ -111,6 +125,10 @@ public:
     //void InitTransformRecursivly(const CMatrix4f& mat) { HookMgr::Call<void>(0x1401E2860, this, mat); }
 
     //static int32_t* GetClassIdByName(const mm::std::string& name);
+
+    //CMETHODV(0x14068F310, 0x1422E0210, void, AddToUpdate()) // Updated
 };
+
+inline SMETHOD(0x1406B9980, 0x142310240, void, FindByAliasOptional(int64_t alias, mm::std::vector<boost::shared_ptr<CGameObject>>* object), alias, object); // Updated
 
 MMASSERT(CGameObject, 0xD0);

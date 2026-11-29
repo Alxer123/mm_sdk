@@ -6,7 +6,7 @@
 #define HASHSTR(str) ([]() { static auto _hash = CHashString(str); return _hash; }())
 #define HASHSTR_INT(str) ([]() { static auto _hash = CHashString(str); return _hash; }()).m_Hash
 
-inline SMETHOD(0x140F332C0, 0x142FBD230, uint32_t, HashString(const char* str), str)
+inline SMETHOD(0x140F35D20, 0x142FBD230, uint32_t, HashString(const char* str), str) // Updated
 
 class CHashString
 {

@@ -105,6 +105,18 @@ namespace NGraphicsEngine {
 		CAABox m_AABB;
 	};
 
+	class CCameraManager {
+	public:
+		CCamera m_DefaultCamera;
+		CCamera* m_ActiveCamera;
+		const CCamera* m_RenderCamera;
+		float m_AspectRatio;
+
+
+		CMETHODV(0x140878320, 0x142560C00, float, GetFOV()) // Updated
+		CMETHOD(0x1408782E0, 0x142560B50, void, SetFOV(float fov), fov) // Updated
+	};
+
 	class CGraphicsEngine
 	{
 	public:

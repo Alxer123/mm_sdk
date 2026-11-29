@@ -4,6 +4,29 @@
 #include "mm/std.h"
 #include "mm/core/hash.h"
 
+struct SSequenceData {
+	CHashString m_TextHeaderId;
+	CHashString m_TextIds[3];
+	CHashString m_ImageHash;
+	float m_FormatData[4];
+};
+
+struct SGuiNormalMessageData {
+	unsigned int m_MissionId;
+	char m_MessageType; // 1 = Right yellow text box, 5 = nothing, 6 = nothing, 8 = nothing, 18 = new bio
+	char m_SubType;
+	unsigned __int8 m_OrderIndex;
+	unsigned __int8 m_AssociatedWith;
+	unsigned __int8 m_EndOnButton;
+	unsigned __int8 m_ImageIdxs[3];
+	unsigned __int8 m_HighPriority : 1;
+	unsigned __int8 m_Completed : 1;
+	unsigned __int8 m_MissionIconId;
+	SSequenceData m_data;
+	float m_DelayedStartTimer;
+	float m_HideTimer;
+};
+
 enum GameGuiInitState : uint32_t
 {
 	Ok = 0,
@@ -35,7 +58,8 @@ public:
 	bool hide_tutorials;			//0x29D9
 	char pad_29DA[4886];			//0x29DA
 
-	CMETHOD(0x1402661B0, 0x0, uint64_t, RequestStateTransition(CHashString transition_name), transition_name)
+	CMETHOD(0x1402661B0, 0x0, uint64_t, RequestStateTransition(CHashString transition_name), transition_name);
+	SMETHOD(0x14026ADC0, 0x141E2E500, void, GuiMessageQueuePush(SGuiNormalMessageData* MessageData, bool force), MessageData, force) // Updated
 };
 
 class CGameGuiCallbacks
