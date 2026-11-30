@@ -34,6 +34,7 @@ namespace Base
 		CMETHOD(0x1409D2310, 0x14299F8F0, uint64_t, GetGameTimeMicro(bool ignore_pause)); // Updated
 	};
 
+	inline SMETHODV(0x1409D2440, 0x14299FA70, uint64_t, WrappedCpuCounter()); // Updated
 }
 
 MMASSERT(Base::CClock, 0x1060);

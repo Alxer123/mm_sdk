@@ -56,7 +56,8 @@ public:
 	//CMETHOD(0x1400ED0B0, 0x141C807B0, bool, DoAct(const CHashString* act), act) // Updated
 	//CMETHOD(0x1400CD8C0, 0x141C59330, bool, DoAct(const CHashString* act, const CHashString* layer_name), act, layer_name) // Updated
 	CMETHOD(0x1400ECF30, 0x141C80620, void, SetModel(int model_index, NModelSystem::CModelInstance* new_model_instance, bool immediately), model_index, new_model_instance, immediately) // Updated
-	CMETHOD(0x14013F200, 0x141CDC7C3, void, SetModel(int model_index, const char* model_name, unsigned int limb_name_hash, bool immediately), model_index, model_name, limb_name_hash, immediately) // Updated
+	CMETHOD(0x14013F200, 0x141CDC7C3, void, SetModel(int model_index, const char* model_name, unsigned int limb_name_hash, bool immediately), model_index, model_name, limb_name_hash, immediately); // Updated
+	CMETHOD(0x1400CDA90, 0x141C59540, void, SetAiEntityEnabled(bool enable), enable) // Updated
 };
 
 class CInventory {
