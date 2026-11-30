@@ -3,7 +3,22 @@
 #include "mm/std.h"
 #include "mm/core/hash.h"
 
+
+class IDirectInput8A;
+struct HWND__;
+
 namespace Input {
+
+	enum ELockedGamepadState : __int32
+	{
+		E_LOCK_OK = 0x0,
+		E_LOCK_FAILED_ALREADY_LOCKED = 0x1,
+		E_LOCK_FAILED_ORDER = 0x2,
+		E_LOCK_FAILED_NOT_PAIRED = 0x3,
+		E_LOCK_FAILED_NO_USER = 0x4,
+		E_LOCK_FAILED = 0x5,
+	};
+
 
 	enum ELockedGamepadOrder : __int32
 	{
@@ -208,8 +223,22 @@ namespace Input {
 	class IInputDeviceManager
 	{
 	public:
+		virtual ~IInputDeviceManager() {}
+		//virtual bool DetectDevices() { return false; }
+		//virtual void SetEnabled(bool) {}
+		//virtual bool IsEnabled() { return false; }
+		//virtual bool IsInFocus() { return false; }
+		//virtual void SetInFocus(const bool) {}
+		//virtual ELockedGamepadState LockGamepad(IInputDevice*, ELockedGamepadOrder) { return E_LOCK_FAILED; }
+		//virtual void ShowAccountPicker(IInputDevice*, bool) {}
+		//virtual bool HasUserInput() { return false; }
+		//virtual bool IsOkCancelButtonsSwapped() { return false; }
+		//virtual void UpdateEnterButton() {}
+		//virtual void SetMotorValues(const float*, const int) {}
+		//virtual void SetShowAccountPickerEnable(bool) {}
+		//virtual void UpdateDevices(float) {}
 
-		uintptr_t* vtable;
+
 		char _unk[104];
 
 		CMETHOD(0x140925280, 0x1428D64B0, CInputActionMap*, GetActionMap(CHashString const& id), &id); // Updated
@@ -263,17 +292,16 @@ namespace Input {
 	};
 
 
-	class CInputDeviceManager : public IInputDeviceManager
+	class __declspec(align(8)) CInputDeviceManager : public IInputDeviceManager
 	{
 	public:
-		//CInputDeviceManager();
-		//~CInputDeviceManager();
 
 		void SetInFocus(bool bInFocus) { m_IsInFocus = bInFocus; }
 
-		uintptr_t* DirectInput8;
-		uintptr_t* WindowHandle;
+		IDirectInput8A* DirectInput8;
+		HWND__* WindowHandle;
 		bool		m_IsInFocus;
+		bool m_ForceEnableGamePads;
 	};
 }
 
@@ -301,3 +329,4 @@ public:
 
 MMASSERT(Input::IInputDevice, 0x38);
 MMASSERT(Input::CInputDevice, 0xC0);
+MMASSERT(Input::CInputDeviceManager, 0x88);
